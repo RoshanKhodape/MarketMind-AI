@@ -244,26 +244,63 @@ def health():
     return jsonify({"status": "ok", "service": "marketmind-ai-15m"})
 
 
+def ensure_admin_from_environment():
+    """Create the initial admin once, using Render/local environment variables.
+
+    Existing accounts are never silently promoted or have their password changed.
+    To rotate an existing admin password, use the dedicated admin reset procedure.
+    """
+    name = (os.getenv("ADMIN_NAME") or "").strip()
+    email = (os.getenv("ADMIN_EMAIL") or "").strip().lower()
+    password = os.getenv("ADMIN_PASSWORD") or ""
+
+    if not (name and email and password):
+        app.logger.info("Admin bootstrap skipped: ADMIN_NAME/EMAIL/PASSWORD not all set.")
+        return False
+    if "@" not in email or len(password) < 14:
+        app.logger.error("Admin bootstrap skipped: invalid ADMIN_EMAIL or ADMIN_PASSWORD shorter than 14 characters.")
+        return False
+
+    existing = User.query.filter_by(email=email).first()
+    if existing:
+        app.logger.info("Admin bootstrap skipped: configured email already exists (role=%s).", existing.role)
+        return False
+
+    user = User(name=name[:80], email=email, role="admin", is_active=True)
+    user.set_password(password)
+    db.session.add(user)
+    try:
+        db.session.commit()
+        app.logger.info("Initial admin account created from environment configuration.")
+        return True
+    except Exception:
+        db.session.rollback()
+        # A concurrent worker may have created the same account first.
+        if User.query.filter_by(email=email).first():
+            app.logger.info("Admin bootstrap skipped: account was created by another worker.")
+            return False
+        raise
+
+
 @app.cli.command("create-admin")
 def create_admin():
     """Create the first administrator using ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD env vars."""
-    name = os.getenv("ADMIN_NAME")
-    email = os.getenv("ADMIN_EMAIL")
-    password = os.getenv("ADMIN_PASSWORD")
-    if not all([name, email, password]) or len(password) < 14:
-        raise SystemExit("Set ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD (minimum 14 characters).")
-    email = email.lower()
-    if User.query.filter_by(email=email).first():
-        raise SystemExit("That email already exists.")
-    user = User(name=name, email=email, role="admin")
-    user.set_password(password)
-    db.session.add(user)
-    db.session.commit()
-    print("Admin account created.")
+    created = ensure_admin_from_environment()
+    if created:
+        print("Admin account created.")
+        return
+    email = (os.getenv("ADMIN_EMAIL") or "").strip().lower()
+    if email and User.query.filter_by(email=email).first():
+        print("An account with ADMIN_EMAIL already exists; no changes were made.")
+        return
+    raise SystemExit("Set valid ADMIN_NAME, ADMIN_EMAIL and ADMIN_PASSWORD (minimum 14 characters).")
 
 
 with app.app_context():
     db.create_all()
+    # Render does not run Flask CLI commands during deploy. Bootstrap the first
+    # admin at startup so a fresh production database can be accessed.
+    ensure_admin_from_environment()
 
 
 # WSGI servers may look for either `app` or `application`.
