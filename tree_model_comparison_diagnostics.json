@@ -1,0 +1,2588 @@
+{
+  "NIFTY 50": {
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 412,
+        "test_rows": 206,
+        "train_end": "2026-10-12 11:45:00+05:30",
+        "test_start": "2026-10-12 13:00:00+05:30",
+        "test_end": "2026-10-23 14:30:00+05:30",
+        "positive_test_rate_pct": 50.49,
+        "train_target_balance": {
+          "rows": 412,
+          "up_count": 188,
+          "down_count": 224,
+          "up_rate_pct": 45.63,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 104,
+          "down_count": 102,
+          "up_rate_pct": 50.49,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 67,
+              "down_count": 139,
+              "up_rate_pct": 32.52,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -17.96
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 68,
+              "down_count": 138,
+              "up_rate_pct": 33.01,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -17.48
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 73,
+              "down_count": 133,
+              "up_rate_pct": 35.44,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -15.05
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 0,
+              "down_count": 206,
+              "up_rate_pct": 0.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -50.49
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 105,
+              "down_count": 101,
+              "up_rate_pct": 50.97,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 0.49
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 49.03,
+            "balanced_accuracy_pct": 49.2,
+            "precision_up": 0.4925,
+            "recall_up": 0.3173,
+            "f1_up": 0.386
+          },
+          "random_forest": {
+            "accuracy_pct": 55.34,
+            "balanced_accuracy_pct": 55.51,
+            "precision_up": 0.5882,
+            "recall_up": 0.3846,
+            "f1_up": 0.4651
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 52.91,
+            "balanced_accuracy_pct": 53.05,
+            "precision_up": 0.5479,
+            "recall_up": 0.3846,
+            "f1_up": 0.452
+          },
+          "majority_baseline": {
+            "accuracy_pct": 49.51,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.0,
+            "recall_up": 0.0,
+            "f1_up": 0.0
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 48.06,
+            "balanced_accuracy_pct": 48.05,
+            "precision_up": 0.4857,
+            "recall_up": 0.4904,
+            "f1_up": 0.488
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "train_rows": 618,
+        "test_rows": 206,
+        "train_end": "2026-10-23 13:30:00+05:30",
+        "test_start": "2026-10-23 14:45:00+05:30",
+        "test_end": "2026-11-05 09:45:00+05:30",
+        "positive_test_rate_pct": 68.93,
+        "train_target_balance": {
+          "rows": 618,
+          "up_count": 291,
+          "down_count": 327,
+          "up_rate_pct": 47.09,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 142,
+          "down_count": 64,
+          "up_rate_pct": 68.93,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 159,
+              "down_count": 47,
+              "up_rate_pct": 77.18,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 142,
+              "down_count": 64,
+              "up_rate_pct": 68.93,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 8.25
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 121,
+              "down_count": 85,
+              "up_rate_pct": 58.74,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 142,
+              "down_count": 64,
+              "up_rate_pct": 68.93,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -10.19
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 102,
+              "down_count": 104,
+              "up_rate_pct": 49.51,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 142,
+              "down_count": 64,
+              "up_rate_pct": 68.93,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -19.42
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 0,
+              "down_count": 206,
+              "up_rate_pct": 0.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 142,
+              "down_count": 64,
+              "up_rate_pct": 68.93,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -68.93
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 127,
+              "down_count": 79,
+              "up_rate_pct": 61.65,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 142,
+              "down_count": 64,
+              "up_rate_pct": 68.93,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -7.28
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 60.68,
+            "balanced_accuracy_pct": 50.45,
+            "precision_up": 0.6918,
+            "recall_up": 0.7746,
+            "f1_up": 0.7309
+          },
+          "random_forest": {
+            "accuracy_pct": 55.83,
+            "balanced_accuracy_pct": 52.94,
+            "precision_up": 0.7107,
+            "recall_up": 0.6056,
+            "f1_up": 0.654
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 55.34,
+            "balanced_accuracy_pct": 56.45,
+            "precision_up": 0.7451,
+            "recall_up": 0.5352,
+            "f1_up": 0.623
+          },
+          "majority_baseline": {
+            "accuracy_pct": 31.07,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.0,
+            "recall_up": 0.0,
+            "f1_up": 0.0
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 58.74,
+            "balanced_accuracy_pct": 55.05,
+            "precision_up": 0.7244,
+            "recall_up": 0.6479,
+            "f1_up": 0.684
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "train_rows": 824,
+        "test_rows": 206,
+        "train_end": "2026-11-04 15:00:00+05:30",
+        "test_start": "2026-11-05 10:00:00+05:30",
+        "test_end": "2026-11-18 11:15:00+05:30",
+        "positive_test_rate_pct": 57.28,
+        "train_target_balance": {
+          "rows": 824,
+          "up_count": 432,
+          "down_count": 392,
+          "up_rate_pct": 52.43,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 118,
+          "down_count": 88,
+          "up_rate_pct": 57.28,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 158,
+              "down_count": 48,
+              "up_rate_pct": 76.7,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 19.42
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 158,
+              "down_count": 48,
+              "up_rate_pct": 76.7,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 19.42
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 116,
+              "down_count": 90,
+              "up_rate_pct": 56.31,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -0.97
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 206,
+              "down_count": 0,
+              "up_rate_pct": 100.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 42.72
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 117,
+              "down_count": 89,
+              "up_rate_pct": 56.8,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -0.49
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 59.22,
+            "balanced_accuracy_pct": 55.45,
+            "precision_up": 0.6076,
+            "recall_up": 0.8136,
+            "f1_up": 0.6957
+          },
+          "random_forest": {
+            "accuracy_pct": 57.28,
+            "balanced_accuracy_pct": 53.47,
+            "precision_up": 0.5949,
+            "recall_up": 0.7966,
+            "f1_up": 0.6812
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 55.34,
+            "balanced_accuracy_pct": 54.52,
+            "precision_up": 0.6121,
+            "recall_up": 0.6017,
+            "f1_up": 0.6068
+          },
+          "majority_baseline": {
+            "accuracy_pct": 57.28,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.5728,
+            "recall_up": 1.0,
+            "f1_up": 0.7284
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 59.71,
+            "balanced_accuracy_pct": 58.91,
+            "precision_up": 0.6496,
+            "recall_up": 0.6441,
+            "f1_up": 0.6468
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "train_rows": 1030,
+        "test_rows": 206,
+        "train_end": "2026-11-18 10:15:00+05:30",
+        "test_start": "2026-11-18 11:30:00+05:30",
+        "test_end": "2026-12-01 12:45:00+05:30",
+        "positive_test_rate_pct": 56.31,
+        "train_target_balance": {
+          "rows": 1030,
+          "up_count": 549,
+          "down_count": 481,
+          "up_rate_pct": 53.3,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 116,
+          "down_count": 90,
+          "up_rate_pct": 56.31,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 114,
+              "down_count": 92,
+              "up_rate_pct": 55.34,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 116,
+              "down_count": 90,
+              "up_rate_pct": 56.31,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -0.97
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 117,
+              "down_count": 89,
+              "up_rate_pct": 56.8,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 116,
+              "down_count": 90,
+              "up_rate_pct": 56.31,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 0.49
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 109,
+              "down_count": 97,
+              "up_rate_pct": 52.91,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 116,
+              "down_count": 90,
+              "up_rate_pct": 56.31,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -3.4
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 206,
+              "down_count": 0,
+              "up_rate_pct": 100.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 116,
+              "down_count": 90,
+              "up_rate_pct": 56.31,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 43.69
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 107,
+              "down_count": 99,
+              "up_rate_pct": 51.94,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 116,
+              "down_count": 90,
+              "up_rate_pct": 56.31,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -4.37
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 54.37,
+            "balanced_accuracy_pct": 53.75,
+            "precision_up": 0.5965,
+            "recall_up": 0.5862,
+            "f1_up": 0.5913
+          },
+          "random_forest": {
+            "accuracy_pct": 51.94,
+            "balanced_accuracy_pct": 51.1,
+            "precision_up": 0.5726,
+            "recall_up": 0.5776,
+            "f1_up": 0.5751
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 57.77,
+            "balanced_accuracy_pct": 57.52,
+            "precision_up": 0.633,
+            "recall_up": 0.5948,
+            "f1_up": 0.6133
+          },
+          "majority_baseline": {
+            "accuracy_pct": 56.31,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.5631,
+            "recall_up": 1.0,
+            "f1_up": 0.7205
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 54.85,
+            "balanced_accuracy_pct": 54.68,
+            "precision_up": 0.6075,
+            "recall_up": 0.5603,
+            "f1_up": 0.583
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "train_rows": 1236,
+        "test_rows": 206,
+        "train_end": "2026-12-01 11:45:00+05:30",
+        "test_start": "2026-12-01 13:00:00+05:30",
+        "test_end": "2026-12-11 14:15:00+05:30",
+        "positive_test_rate_pct": 50.49,
+        "train_target_balance": {
+          "rows": 1236,
+          "up_count": 667,
+          "down_count": 569,
+          "up_rate_pct": 53.96,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 104,
+          "down_count": 102,
+          "up_rate_pct": 50.49,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 79,
+              "down_count": 127,
+              "up_rate_pct": 38.35,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -12.14
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 106,
+              "down_count": 100,
+              "up_rate_pct": 51.46,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 0.97
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 105,
+              "down_count": 101,
+              "up_rate_pct": 50.97,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 0.49
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 206,
+              "down_count": 0,
+              "up_rate_pct": 100.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 49.51
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 103,
+              "down_count": 103,
+              "up_rate_pct": 50.0,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -0.49
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 50.0,
+            "balanced_accuracy_pct": 50.11,
+            "precision_up": 0.5063,
+            "recall_up": 0.3846,
+            "f1_up": 0.4372
+          },
+          "random_forest": {
+            "accuracy_pct": 55.34,
+            "balanced_accuracy_pct": 55.33,
+            "precision_up": 0.5566,
+            "recall_up": 0.5673,
+            "f1_up": 0.5619
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 47.09,
+            "balanced_accuracy_pct": 47.08,
+            "precision_up": 0.4762,
+            "recall_up": 0.4808,
+            "f1_up": 0.4785
+          },
+          "majority_baseline": {
+            "accuracy_pct": 50.49,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.5049,
+            "recall_up": 1.0,
+            "f1_up": 0.671
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 50.97,
+            "balanced_accuracy_pct": 50.97,
+            "precision_up": 0.5146,
+            "recall_up": 0.5096,
+            "f1_up": 0.5121
+          }
+        }
+      }
+    ],
+    "mean_fold_metrics": {
+      "logistic_regression": {
+        "accuracy_pct": 54.66,
+        "balanced_accuracy_pct": 51.79,
+        "precision_up": 0.5789,
+        "recall_up": 0.5753,
+        "f1_up": 0.5682
+      },
+      "random_forest": {
+        "accuracy_pct": 55.15,
+        "balanced_accuracy_pct": 53.67,
+        "precision_up": 0.6046,
+        "recall_up": 0.5863,
+        "f1_up": 0.5875
+      },
+      "hist_gradient_boosting": {
+        "accuracy_pct": 53.69,
+        "balanced_accuracy_pct": 53.72,
+        "precision_up": 0.6029,
+        "recall_up": 0.5194,
+        "f1_up": 0.5547
+      },
+      "majority_baseline": {
+        "accuracy_pct": 48.93,
+        "balanced_accuracy_pct": 50.0,
+        "precision_up": 0.3282,
+        "recall_up": 0.6,
+        "f1_up": 0.424
+      },
+      "last_return_baseline": {
+        "accuracy_pct": 54.47,
+        "balanced_accuracy_pct": 53.53,
+        "precision_up": 0.5964,
+        "recall_up": 0.5705,
+        "f1_up": 0.5828
+      }
+    },
+    "pooled_out_of_fold_metrics": {
+      "logistic_regression": {
+        "accuracy_pct": 54.66,
+        "balanced_accuracy_pct": 53.92,
+        "precision_up": 0.6014,
+        "recall_up": 0.5942,
+        "f1_up": 0.5978
+      },
+      "random_forest": {
+        "accuracy_pct": 55.15,
+        "balanced_accuracy_pct": 54.51,
+        "precision_up": 0.607,
+        "recall_up": 0.5925,
+        "f1_up": 0.5997
+      },
+      "hist_gradient_boosting": {
+        "accuracy_pct": 53.69,
+        "balanced_accuracy_pct": 53.89,
+        "precision_up": 0.6059,
+        "recall_up": 0.524,
+        "f1_up": 0.562
+      },
+      "majority_baseline": {
+        "accuracy_pct": 48.93,
+        "balanced_accuracy_pct": 47.55,
+        "precision_up": 0.5469,
+        "recall_up": 0.5788,
+        "f1_up": 0.5624
+      },
+      "last_return_baseline": {
+        "accuracy_pct": 54.47,
+        "balanced_accuracy_pct": 53.96,
+        "precision_up": 0.6029,
+        "recall_up": 0.5771,
+        "f1_up": 0.5897
+      }
+    },
+    "diagnostic_policy": "Prediction/class-balance diagnostics only; estimators, features and split methodology are unchanged.",
+    "evaluation": "expanding chronological walk-forward",
+    "embargo_candles": 4,
+    "feature_columns": [
+      "ema_gap_5",
+      "ema_gap_10",
+      "ema_gap_20",
+      "ema_gap_50",
+      "return_1",
+      "return_2",
+      "return_4",
+      "return_8",
+      "volatility_8",
+      "rsi_14",
+      "macd_pct",
+      "macd_signal_gap",
+      "atr_pct",
+      "candle_body_pct",
+      "close_location"
+    ],
+    "volume_feature": "excluded; prior Yahoo index feed report showed 0% volume availability",
+    "notes": [
+      "All feature values use candle t or earlier; target uses Close[t+horizon].",
+      "Imputer, scaler and estimators are fitted separately inside each training fold only.",
+      "An embargo of horizon candles is applied before each test fold to reduce overlapping-label leakage.",
+      "No transaction costs, slippage or trade-entry rules are included; these are directional classification metrics, not strategy returns.",
+      "Per-fold diagnostics include train/test class balance, model prediction balance and one-class prediction warnings.",
+      "Compare pooled out-of-fold metrics and fold consistency; do not select a model from accuracy alone."
+    ],
+    "market": "NIFTY 50",
+    "symbol": "^NSEI",
+    "provider": "Yahoo Finance via yfinance",
+    "interval": "15m",
+    "horizon_candles": 4,
+    "horizon_minutes": 60,
+    "raw_candles": 1499,
+    "usable_rows": 1446,
+    "data_start": "2026-09-15 09:15:00+05:30",
+    "data_end": "2026-12-11 15:15:00+05:30"
+  },
+  "BANKNIFTY": {
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 412,
+        "test_rows": 206,
+        "train_end": "2026-10-12 11:45:00+05:30",
+        "test_start": "2026-10-12 13:00:00+05:30",
+        "test_end": "2026-10-23 14:30:00+05:30",
+        "positive_test_rate_pct": 46.6,
+        "train_target_balance": {
+          "rows": 412,
+          "up_count": 198,
+          "down_count": 214,
+          "up_rate_pct": 48.06,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 96,
+          "down_count": 110,
+          "up_rate_pct": 46.6,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 92,
+              "down_count": 114,
+              "up_rate_pct": 44.66,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 96,
+              "down_count": 110,
+              "up_rate_pct": 46.6,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -1.94
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 127,
+              "down_count": 79,
+              "up_rate_pct": 61.65,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 96,
+              "down_count": 110,
+              "up_rate_pct": 46.6,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 15.05
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 121,
+              "down_count": 85,
+              "up_rate_pct": 58.74,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 96,
+              "down_count": 110,
+              "up_rate_pct": 46.6,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 12.14
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 0,
+              "down_count": 206,
+              "up_rate_pct": 0.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 96,
+              "down_count": 110,
+              "up_rate_pct": 46.6,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -46.6
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 103,
+              "down_count": 103,
+              "up_rate_pct": 50.0,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 96,
+              "down_count": 110,
+              "up_rate_pct": 46.6,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 3.4
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 46.6,
+            "balanced_accuracy_pct": 46.22,
+            "precision_up": 0.4239,
+            "recall_up": 0.4062,
+            "f1_up": 0.4149
+          },
+          "random_forest": {
+            "accuracy_pct": 48.06,
+            "balanced_accuracy_pct": 48.84,
+            "precision_up": 0.4567,
+            "recall_up": 0.6042,
+            "f1_up": 0.5202
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 48.06,
+            "balanced_accuracy_pct": 48.65,
+            "precision_up": 0.4545,
+            "recall_up": 0.5729,
+            "f1_up": 0.5069
+          },
+          "majority_baseline": {
+            "accuracy_pct": 53.4,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.0,
+            "recall_up": 0.0,
+            "f1_up": 0.0
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 47.09,
+            "balanced_accuracy_pct": 47.07,
+            "precision_up": 0.4369,
+            "recall_up": 0.4688,
+            "f1_up": 0.4523
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "train_rows": 618,
+        "test_rows": 206,
+        "train_end": "2026-10-23 13:30:00+05:30",
+        "test_start": "2026-10-23 14:45:00+05:30",
+        "test_end": "2026-11-05 09:45:00+05:30",
+        "positive_test_rate_pct": 61.17,
+        "train_target_balance": {
+          "rows": 618,
+          "up_count": 294,
+          "down_count": 324,
+          "up_rate_pct": 47.57,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 126,
+          "down_count": 80,
+          "up_rate_pct": 61.17,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 74,
+              "down_count": 132,
+              "up_rate_pct": 35.92,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 126,
+              "down_count": 80,
+              "up_rate_pct": 61.17,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -25.24
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 77,
+              "down_count": 129,
+              "up_rate_pct": 37.38,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 126,
+              "down_count": 80,
+              "up_rate_pct": 61.17,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -23.79
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 82,
+              "down_count": 124,
+              "up_rate_pct": 39.81,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 126,
+              "down_count": 80,
+              "up_rate_pct": 61.17,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -21.36
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 0,
+              "down_count": 206,
+              "up_rate_pct": 0.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 126,
+              "down_count": 80,
+              "up_rate_pct": 61.17,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -61.17
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 113,
+              "down_count": 93,
+              "up_rate_pct": 54.85,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 126,
+              "down_count": 80,
+              "up_rate_pct": 61.17,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -6.31
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 51.46,
+            "balanced_accuracy_pct": 54.84,
+            "precision_up": 0.6757,
+            "recall_up": 0.3968,
+            "f1_up": 0.5
+          },
+          "random_forest": {
+            "accuracy_pct": 46.12,
+            "balanced_accuracy_pct": 48.88,
+            "precision_up": 0.5974,
+            "recall_up": 0.3651,
+            "f1_up": 0.4532
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 44.66,
+            "balanced_accuracy_pct": 46.78,
+            "precision_up": 0.5732,
+            "recall_up": 0.373,
+            "f1_up": 0.4519
+          },
+          "majority_baseline": {
+            "accuracy_pct": 38.83,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.0,
+            "recall_up": 0.0,
+            "f1_up": 0.0
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 49.03,
+            "balanced_accuracy_pct": 47.84,
+            "precision_up": 0.5929,
+            "recall_up": 0.5317,
+            "f1_up": 0.5607
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "train_rows": 824,
+        "test_rows": 206,
+        "train_end": "2026-11-04 15:00:00+05:30",
+        "test_start": "2026-11-05 10:00:00+05:30",
+        "test_end": "2026-11-18 11:15:00+05:30",
+        "positive_test_rate_pct": 63.59,
+        "train_target_balance": {
+          "rows": 824,
+          "up_count": 417,
+          "down_count": 407,
+          "up_rate_pct": 50.61,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 131,
+          "down_count": 75,
+          "up_rate_pct": 63.59,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 120,
+              "down_count": 86,
+              "up_rate_pct": 58.25,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 131,
+              "down_count": 75,
+              "up_rate_pct": 63.59,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -5.34
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 81,
+              "down_count": 125,
+              "up_rate_pct": 39.32,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 131,
+              "down_count": 75,
+              "up_rate_pct": 63.59,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -24.27
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 90,
+              "down_count": 116,
+              "up_rate_pct": 43.69,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 131,
+              "down_count": 75,
+              "up_rate_pct": 63.59,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -19.9
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 206,
+              "down_count": 0,
+              "up_rate_pct": 100.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 131,
+              "down_count": 75,
+              "up_rate_pct": 63.59,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 36.41
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 124,
+              "down_count": 82,
+              "up_rate_pct": 60.19,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 131,
+              "down_count": 75,
+              "up_rate_pct": 63.59,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -3.4
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 47.09,
+            "balanced_accuracy_pct": 44.43,
+            "precision_up": 0.5917,
+            "recall_up": 0.542,
+            "f1_up": 0.5657
+          },
+          "random_forest": {
+            "accuracy_pct": 43.69,
+            "balanced_accuracy_pct": 46.32,
+            "precision_up": 0.5926,
+            "recall_up": 0.3664,
+            "f1_up": 0.4528
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 46.12,
+            "balanced_accuracy_pct": 47.66,
+            "precision_up": 0.6111,
+            "recall_up": 0.4198,
+            "f1_up": 0.4977
+          },
+          "majority_baseline": {
+            "accuracy_pct": 63.59,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.6359,
+            "recall_up": 1.0,
+            "f1_up": 0.7774
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 55.83,
+            "balanced_accuracy_pct": 53.3,
+            "precision_up": 0.6613,
+            "recall_up": 0.626,
+            "f1_up": 0.6431
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "train_rows": 1030,
+        "test_rows": 206,
+        "train_end": "2026-11-18 10:15:00+05:30",
+        "test_start": "2026-11-18 11:30:00+05:30",
+        "test_end": "2026-12-01 12:45:00+05:30",
+        "positive_test_rate_pct": 57.28,
+        "train_target_balance": {
+          "rows": 1030,
+          "up_count": 549,
+          "down_count": 481,
+          "up_rate_pct": 53.3,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 118,
+          "down_count": 88,
+          "up_rate_pct": 57.28,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 123,
+              "down_count": 83,
+              "up_rate_pct": 59.71,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 2.43
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 98,
+              "down_count": 108,
+              "up_rate_pct": 47.57,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -9.71
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 106,
+              "down_count": 100,
+              "up_rate_pct": 51.46,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -5.83
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 206,
+              "down_count": 0,
+              "up_rate_pct": 100.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 42.72
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 103,
+              "down_count": 103,
+              "up_rate_pct": 50.0,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -7.28
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 43.2,
+            "balanced_accuracy_pct": 41.61,
+            "precision_up": 0.5041,
+            "recall_up": 0.5254,
+            "f1_up": 0.5145
+          },
+          "random_forest": {
+            "accuracy_pct": 47.57,
+            "balanced_accuracy_pct": 47.88,
+            "precision_up": 0.551,
+            "recall_up": 0.4576,
+            "f1_up": 0.5
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 50.49,
+            "balanced_accuracy_pct": 50.28,
+            "precision_up": 0.5755,
+            "recall_up": 0.5169,
+            "f1_up": 0.5446
+          },
+          "majority_baseline": {
+            "accuracy_pct": 57.28,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.5728,
+            "recall_up": 1.0,
+            "f1_up": 0.7284
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 51.94,
+            "balanced_accuracy_pct": 51.98,
+            "precision_up": 0.5922,
+            "recall_up": 0.5169,
+            "f1_up": 0.552
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "train_rows": 1236,
+        "test_rows": 206,
+        "train_end": "2026-12-01 11:45:00+05:30",
+        "test_start": "2026-12-01 13:00:00+05:30",
+        "test_end": "2026-12-11 14:15:00+05:30",
+        "positive_test_rate_pct": 44.66,
+        "train_target_balance": {
+          "rows": 1236,
+          "up_count": 670,
+          "down_count": 566,
+          "up_rate_pct": 54.21,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 92,
+          "down_count": 114,
+          "up_rate_pct": 44.66,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 97,
+              "down_count": 109,
+              "up_rate_pct": 47.09,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 92,
+              "down_count": 114,
+              "up_rate_pct": 44.66,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 2.43
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 115,
+              "down_count": 91,
+              "up_rate_pct": 55.83,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 92,
+              "down_count": 114,
+              "up_rate_pct": 44.66,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 11.17
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 110,
+              "down_count": 96,
+              "up_rate_pct": 53.4,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 92,
+              "down_count": 114,
+              "up_rate_pct": 44.66,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 8.74
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 206,
+              "down_count": 0,
+              "up_rate_pct": 100.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 92,
+              "down_count": 114,
+              "up_rate_pct": 44.66,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 55.34
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 92,
+              "down_count": 114,
+              "up_rate_pct": 44.66,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 5.83
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 45.15,
+            "balanced_accuracy_pct": 44.77,
+            "precision_up": 0.3918,
+            "recall_up": 0.413,
+            "f1_up": 0.4021
+          },
+          "random_forest": {
+            "accuracy_pct": 50.0,
+            "balanced_accuracy_pct": 50.63,
+            "precision_up": 0.4522,
+            "recall_up": 0.5652,
+            "f1_up": 0.5024
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 48.54,
+            "balanced_accuracy_pct": 48.89,
+            "precision_up": 0.4364,
+            "recall_up": 0.5217,
+            "f1_up": 0.4752
+          },
+          "majority_baseline": {
+            "accuracy_pct": 44.66,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.4466,
+            "recall_up": 1.0,
+            "f1_up": 0.6174
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 55.34,
+            "balanced_accuracy_pct": 55.45,
+            "precision_up": 0.5,
+            "recall_up": 0.5652,
+            "f1_up": 0.5306
+          }
+        }
+      }
+    ],
+    "mean_fold_metrics": {
+      "logistic_regression": {
+        "accuracy_pct": 46.7,
+        "balanced_accuracy_pct": 46.37,
+        "precision_up": 0.5174,
+        "recall_up": 0.4567,
+        "f1_up": 0.4794
+      },
+      "random_forest": {
+        "accuracy_pct": 47.09,
+        "balanced_accuracy_pct": 48.51,
+        "precision_up": 0.53,
+        "recall_up": 0.4717,
+        "f1_up": 0.4857
+      },
+      "hist_gradient_boosting": {
+        "accuracy_pct": 47.57,
+        "balanced_accuracy_pct": 48.45,
+        "precision_up": 0.5301,
+        "recall_up": 0.4809,
+        "f1_up": 0.4953
+      },
+      "majority_baseline": {
+        "accuracy_pct": 51.55,
+        "balanced_accuracy_pct": 50.0,
+        "precision_up": 0.3311,
+        "recall_up": 0.6,
+        "f1_up": 0.4246
+      },
+      "last_return_baseline": {
+        "accuracy_pct": 51.85,
+        "balanced_accuracy_pct": 51.13,
+        "precision_up": 0.5567,
+        "recall_up": 0.5417,
+        "f1_up": 0.5477
+      }
+    },
+    "pooled_out_of_fold_metrics": {
+      "logistic_regression": {
+        "accuracy_pct": 46.7,
+        "balanced_accuracy_pct": 46.75,
+        "precision_up": 0.5138,
+        "recall_up": 0.4618,
+        "f1_up": 0.4864
+      },
+      "random_forest": {
+        "accuracy_pct": 47.09,
+        "balanced_accuracy_pct": 47.22,
+        "precision_up": 0.5181,
+        "recall_up": 0.4583,
+        "f1_up": 0.4863
+      },
+      "hist_gradient_boosting": {
+        "accuracy_pct": 47.57,
+        "balanced_accuracy_pct": 47.61,
+        "precision_up": 0.5226,
+        "recall_up": 0.4725,
+        "f1_up": 0.4963
+      },
+      "majority_baseline": {
+        "accuracy_pct": 51.55,
+        "balanced_accuracy_pct": 50.63,
+        "precision_up": 0.5518,
+        "recall_up": 0.6057,
+        "f1_up": 0.5775
+      },
+      "last_return_baseline": {
+        "accuracy_pct": 51.84,
+        "balanced_accuracy_pct": 51.57,
+        "precision_up": 0.5612,
+        "recall_up": 0.5453,
+        "f1_up": 0.5532
+      }
+    },
+    "diagnostic_policy": "Prediction/class-balance diagnostics only; estimators, features and split methodology are unchanged.",
+    "evaluation": "expanding chronological walk-forward",
+    "embargo_candles": 4,
+    "feature_columns": [
+      "ema_gap_5",
+      "ema_gap_10",
+      "ema_gap_20",
+      "ema_gap_50",
+      "return_1",
+      "return_2",
+      "return_4",
+      "return_8",
+      "volatility_8",
+      "rsi_14",
+      "macd_pct",
+      "macd_signal_gap",
+      "atr_pct",
+      "candle_body_pct",
+      "close_location"
+    ],
+    "volume_feature": "excluded; prior Yahoo index feed report showed 0% volume availability",
+    "notes": [
+      "All feature values use candle t or earlier; target uses Close[t+horizon].",
+      "Imputer, scaler and estimators are fitted separately inside each training fold only.",
+      "An embargo of horizon candles is applied before each test fold to reduce overlapping-label leakage.",
+      "No transaction costs, slippage or trade-entry rules are included; these are directional classification metrics, not strategy returns.",
+      "Per-fold diagnostics include train/test class balance, model prediction balance and one-class prediction warnings.",
+      "Compare pooled out-of-fold metrics and fold consistency; do not select a model from accuracy alone."
+    ],
+    "market": "BANKNIFTY",
+    "symbol": "^NSEBANK",
+    "provider": "Yahoo Finance via yfinance",
+    "interval": "15m",
+    "horizon_candles": 4,
+    "horizon_minutes": 60,
+    "raw_candles": 1499,
+    "usable_rows": 1446,
+    "data_start": "2026-09-15 09:15:00+05:30",
+    "data_end": "2026-12-11 15:15:00+05:30"
+  },
+  "SENSEX": {
+    "folds": [
+      {
+        "fold": 1,
+        "train_rows": 412,
+        "test_rows": 206,
+        "train_end": "2026-10-12 11:45:00+05:30",
+        "test_start": "2026-10-12 13:00:00+05:30",
+        "test_end": "2026-10-23 14:30:00+05:30",
+        "positive_test_rate_pct": 51.46,
+        "train_target_balance": {
+          "rows": 412,
+          "up_count": 188,
+          "down_count": 224,
+          "up_rate_pct": 45.63,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 106,
+          "down_count": 100,
+          "up_rate_pct": 51.46,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 74,
+              "down_count": 132,
+              "up_rate_pct": 35.92,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 106,
+              "down_count": 100,
+              "up_rate_pct": 51.46,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -15.53
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 65,
+              "down_count": 141,
+              "up_rate_pct": 31.55,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 106,
+              "down_count": 100,
+              "up_rate_pct": 51.46,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -19.9
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 65,
+              "down_count": 141,
+              "up_rate_pct": 31.55,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 106,
+              "down_count": 100,
+              "up_rate_pct": 51.46,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -19.9
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 0,
+              "down_count": 206,
+              "up_rate_pct": 0.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 106,
+              "down_count": 100,
+              "up_rate_pct": 51.46,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -51.46
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 104,
+              "down_count": 102,
+              "up_rate_pct": 50.49,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 106,
+              "down_count": 100,
+              "up_rate_pct": 51.46,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -0.97
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 48.54,
+            "balanced_accuracy_pct": 48.95,
+            "precision_up": 0.5,
+            "recall_up": 0.3491,
+            "f1_up": 0.4111
+          },
+          "random_forest": {
+            "accuracy_pct": 59.71,
+            "balanced_accuracy_pct": 60.25,
+            "precision_up": 0.6769,
+            "recall_up": 0.4151,
+            "f1_up": 0.5146
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 54.85,
+            "balanced_accuracy_pct": 55.4,
+            "precision_up": 0.6,
+            "recall_up": 0.3679,
+            "f1_up": 0.4561
+          },
+          "majority_baseline": {
+            "accuracy_pct": 48.54,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.0,
+            "recall_up": 0.0,
+            "f1_up": 0.0
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 46.6,
+            "balanced_accuracy_pct": 46.58,
+            "precision_up": 0.4808,
+            "recall_up": 0.4717,
+            "f1_up": 0.4762
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "train_rows": 618,
+        "test_rows": 206,
+        "train_end": "2026-10-23 13:30:00+05:30",
+        "test_start": "2026-10-23 14:45:00+05:30",
+        "test_end": "2026-11-05 09:45:00+05:30",
+        "positive_test_rate_pct": 65.53,
+        "train_target_balance": {
+          "rows": 618,
+          "up_count": 293,
+          "down_count": 325,
+          "up_rate_pct": 47.41,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 135,
+          "down_count": 71,
+          "up_rate_pct": 65.53,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 145,
+              "down_count": 61,
+              "up_rate_pct": 70.39,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 135,
+              "down_count": 71,
+              "up_rate_pct": 65.53,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 4.85
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 134,
+              "down_count": 72,
+              "up_rate_pct": 65.05,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 135,
+              "down_count": 71,
+              "up_rate_pct": 65.53,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -0.49
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 100,
+              "down_count": 106,
+              "up_rate_pct": 48.54,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 135,
+              "down_count": 71,
+              "up_rate_pct": 65.53,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -16.99
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 0,
+              "down_count": 206,
+              "up_rate_pct": 0.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 135,
+              "down_count": 71,
+              "up_rate_pct": 65.53,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -65.53
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 127,
+              "down_count": 79,
+              "up_rate_pct": 61.65,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 135,
+              "down_count": 71,
+              "up_rate_pct": 65.53,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -3.88
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 52.43,
+            "balanced_accuracy_pct": 45.68,
+            "precision_up": 0.6276,
+            "recall_up": 0.6741,
+            "f1_up": 0.65
+          },
+          "random_forest": {
+            "accuracy_pct": 53.88,
+            "balanced_accuracy_pct": 49.12,
+            "precision_up": 0.6493,
+            "recall_up": 0.6444,
+            "f1_up": 0.6468
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 45.15,
+            "balanced_accuracy_pct": 45.13,
+            "precision_up": 0.61,
+            "recall_up": 0.4519,
+            "f1_up": 0.5191
+          },
+          "majority_baseline": {
+            "accuracy_pct": 34.47,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.0,
+            "recall_up": 0.0,
+            "f1_up": 0.0
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 58.25,
+            "balanced_accuracy_pct": 55.13,
+            "precision_up": 0.6929,
+            "recall_up": 0.6519,
+            "f1_up": 0.6718
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "train_rows": 824,
+        "test_rows": 206,
+        "train_end": "2026-11-04 15:00:00+05:30",
+        "test_start": "2026-11-05 10:00:00+05:30",
+        "test_end": "2026-11-18 11:15:00+05:30",
+        "positive_test_rate_pct": 57.28,
+        "train_target_balance": {
+          "rows": 824,
+          "up_count": 427,
+          "down_count": 397,
+          "up_rate_pct": 51.82,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 118,
+          "down_count": 88,
+          "up_rate_pct": 57.28,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 132,
+              "down_count": 74,
+              "up_rate_pct": 64.08,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 6.8
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 165,
+              "down_count": 41,
+              "up_rate_pct": 80.1,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 22.82
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 130,
+              "down_count": 76,
+              "up_rate_pct": 63.11,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 5.83
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 206,
+              "down_count": 0,
+              "up_rate_pct": 100.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 42.72
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 116,
+              "down_count": 90,
+              "up_rate_pct": 56.31,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 118,
+              "down_count": 88,
+              "up_rate_pct": 57.28,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -0.97
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 58.25,
+            "balanced_accuracy_pct": 56.34,
+            "precision_up": 0.6212,
+            "recall_up": 0.6949,
+            "f1_up": 0.656
+          },
+          "random_forest": {
+            "accuracy_pct": 55.83,
+            "balanced_accuracy_pct": 51.47,
+            "precision_up": 0.5818,
+            "recall_up": 0.8136,
+            "f1_up": 0.6784
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 54.37,
+            "balanced_accuracy_pct": 52.51,
+            "precision_up": 0.5923,
+            "recall_up": 0.6525,
+            "f1_up": 0.621
+          },
+          "majority_baseline": {
+            "accuracy_pct": 57.28,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.5728,
+            "recall_up": 1.0,
+            "f1_up": 0.7284
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 61.17,
+            "balanced_accuracy_pct": 60.47,
+            "precision_up": 0.6638,
+            "recall_up": 0.6525,
+            "f1_up": 0.6581
+          }
+        }
+      },
+      {
+        "fold": 4,
+        "train_rows": 1030,
+        "test_rows": 206,
+        "train_end": "2026-11-18 10:15:00+05:30",
+        "test_start": "2026-11-18 11:30:00+05:30",
+        "test_end": "2026-12-01 12:45:00+05:30",
+        "positive_test_rate_pct": 55.34,
+        "train_target_balance": {
+          "rows": 1030,
+          "up_count": 544,
+          "down_count": 486,
+          "up_rate_pct": 52.82,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 114,
+          "down_count": 92,
+          "up_rate_pct": 55.34,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 102,
+              "down_count": 104,
+              "up_rate_pct": 49.51,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 114,
+              "down_count": 92,
+              "up_rate_pct": 55.34,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -5.83
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 111,
+              "down_count": 95,
+              "up_rate_pct": 53.88,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 114,
+              "down_count": 92,
+              "up_rate_pct": 55.34,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -1.46
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 99,
+              "down_count": 107,
+              "up_rate_pct": 48.06,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 114,
+              "down_count": 92,
+              "up_rate_pct": 55.34,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -7.28
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 206,
+              "down_count": 0,
+              "up_rate_pct": 100.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 114,
+              "down_count": 92,
+              "up_rate_pct": 55.34,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 44.66
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 101,
+              "down_count": 105,
+              "up_rate_pct": 49.03,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 114,
+              "down_count": 92,
+              "up_rate_pct": 55.34,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -6.31
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 54.37,
+            "balanced_accuracy_pct": 54.47,
+            "precision_up": 0.598,
+            "recall_up": 0.5351,
+            "f1_up": 0.5648
+          },
+          "random_forest": {
+            "accuracy_pct": 54.85,
+            "balanced_accuracy_pct": 54.49,
+            "precision_up": 0.5946,
+            "recall_up": 0.5789,
+            "f1_up": 0.5867
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 52.91,
+            "balanced_accuracy_pct": 53.16,
+            "precision_up": 0.5859,
+            "recall_up": 0.5088,
+            "f1_up": 0.5446
+          },
+          "majority_baseline": {
+            "accuracy_pct": 55.34,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.5534,
+            "recall_up": 1.0,
+            "f1_up": 0.7125
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 55.83,
+            "balanced_accuracy_pct": 56.0,
+            "precision_up": 0.6139,
+            "recall_up": 0.5439,
+            "f1_up": 0.5767
+          }
+        }
+      },
+      {
+        "fold": 5,
+        "train_rows": 1236,
+        "test_rows": 206,
+        "train_end": "2026-12-01 11:45:00+05:30",
+        "test_start": "2026-12-01 13:00:00+05:30",
+        "test_end": "2026-12-11 14:15:00+05:30",
+        "positive_test_rate_pct": 50.0,
+        "train_target_balance": {
+          "rows": 1236,
+          "up_count": 660,
+          "down_count": 576,
+          "up_rate_pct": 53.4,
+          "warnings": []
+        },
+        "test_target_balance": {
+          "rows": 206,
+          "up_count": 103,
+          "down_count": 103,
+          "up_rate_pct": 50.0,
+          "warnings": []
+        },
+        "model_diagnostics": {
+          "logistic_regression": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 78,
+              "down_count": 128,
+              "up_rate_pct": 37.86,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 103,
+              "down_count": 103,
+              "up_rate_pct": 50.0,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -12.14
+          },
+          "random_forest": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 86,
+              "down_count": 120,
+              "up_rate_pct": 41.75,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 103,
+              "down_count": 103,
+              "up_rate_pct": 50.0,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": -8.25
+          },
+          "hist_gradient_boosting": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 108,
+              "down_count": 98,
+              "up_rate_pct": 52.43,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 103,
+              "down_count": 103,
+              "up_rate_pct": 50.0,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 2.43
+          },
+          "majority_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 206,
+              "down_count": 0,
+              "up_rate_pct": 100.0,
+              "warnings": [
+                "All rows are assigned to one class; inspect class/prediction collapse."
+              ]
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 103,
+              "down_count": 103,
+              "up_rate_pct": 50.0,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 50.0
+          },
+          "last_return_baseline": {
+            "prediction_distribution": {
+              "rows": 206,
+              "up_count": 105,
+              "down_count": 101,
+              "up_rate_pct": 50.97,
+              "warnings": []
+            },
+            "test_target_balance": {
+              "rows": 206,
+              "up_count": 103,
+              "down_count": 103,
+              "up_rate_pct": 50.0,
+              "warnings": []
+            },
+            "prediction_minus_actual_up_rate_pct_points": 0.97
+          }
+        },
+        "models": {
+          "logistic_regression": {
+            "accuracy_pct": 49.03,
+            "balanced_accuracy_pct": 49.03,
+            "precision_up": 0.4872,
+            "recall_up": 0.3689,
+            "f1_up": 0.4199
+          },
+          "random_forest": {
+            "accuracy_pct": 49.03,
+            "balanced_accuracy_pct": 49.03,
+            "precision_up": 0.4884,
+            "recall_up": 0.4078,
+            "f1_up": 0.4444
+          },
+          "hist_gradient_boosting": {
+            "accuracy_pct": 50.0,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.5,
+            "recall_up": 0.5243,
+            "f1_up": 0.5118
+          },
+          "majority_baseline": {
+            "accuracy_pct": 50.0,
+            "balanced_accuracy_pct": 50.0,
+            "precision_up": 0.5,
+            "recall_up": 1.0,
+            "f1_up": 0.6667
+          },
+          "last_return_baseline": {
+            "accuracy_pct": 47.57,
+            "balanced_accuracy_pct": 47.57,
+            "precision_up": 0.4762,
+            "recall_up": 0.4854,
+            "f1_up": 0.4808
+          }
+        }
+      }
+    ],
+    "mean_fold_metrics": {
+      "logistic_regression": {
+        "accuracy_pct": 52.52,
+        "balanced_accuracy_pct": 50.89,
+        "precision_up": 0.5668,
+        "recall_up": 0.5244,
+        "f1_up": 0.5404
+      },
+      "random_forest": {
+        "accuracy_pct": 54.66,
+        "balanced_accuracy_pct": 52.87,
+        "precision_up": 0.5982,
+        "recall_up": 0.572,
+        "f1_up": 0.5742
+      },
+      "hist_gradient_boosting": {
+        "accuracy_pct": 51.46,
+        "balanced_accuracy_pct": 51.24,
+        "precision_up": 0.5776,
+        "recall_up": 0.5011,
+        "f1_up": 0.5305
+      },
+      "majority_baseline": {
+        "accuracy_pct": 49.13,
+        "balanced_accuracy_pct": 50.0,
+        "precision_up": 0.3252,
+        "recall_up": 0.6,
+        "f1_up": 0.4215
+      },
+      "last_return_baseline": {
+        "accuracy_pct": 53.88,
+        "balanced_accuracy_pct": 53.15,
+        "precision_up": 0.5855,
+        "recall_up": 0.5611,
+        "f1_up": 0.5727
+      }
+    },
+    "pooled_out_of_fold_metrics": {
+      "logistic_regression": {
+        "accuracy_pct": 52.52,
+        "balanced_accuracy_pct": 52.37,
+        "precision_up": 0.5819,
+        "recall_up": 0.5365,
+        "f1_up": 0.5583
+      },
+      "random_forest": {
+        "accuracy_pct": 54.66,
+        "balanced_accuracy_pct": 54.19,
+        "precision_up": 0.5971,
+        "recall_up": 0.5816,
+        "f1_up": 0.5893
+      },
+      "hist_gradient_boosting": {
+        "accuracy_pct": 51.46,
+        "balanced_accuracy_pct": 51.63,
+        "precision_up": 0.5757,
+        "recall_up": 0.5017,
+        "f1_up": 0.5362
+      },
+      "majority_baseline": {
+        "accuracy_pct": 49.13,
+        "balanced_accuracy_pct": 47.91,
+        "precision_up": 0.5421,
+        "recall_up": 0.5816,
+        "f1_up": 0.5611
+      },
+      "last_return_baseline": {
+        "accuracy_pct": 53.88,
+        "balanced_accuracy_pct": 53.5,
+        "precision_up": 0.5913,
+        "recall_up": 0.5677,
+        "f1_up": 0.5793
+      }
+    },
+    "diagnostic_policy": "Prediction/class-balance diagnostics only; estimators, features and split methodology are unchanged.",
+    "evaluation": "expanding chronological walk-forward",
+    "embargo_candles": 4,
+    "feature_columns": [
+      "ema_gap_5",
+      "ema_gap_10",
+      "ema_gap_20",
+      "ema_gap_50",
+      "return_1",
+      "return_2",
+      "return_4",
+      "return_8",
+      "volatility_8",
+      "rsi_14",
+      "macd_pct",
+      "macd_signal_gap",
+      "atr_pct",
+      "candle_body_pct",
+      "close_location"
+    ],
+    "volume_feature": "excluded; prior Yahoo index feed report showed 0% volume availability",
+    "notes": [
+      "All feature values use candle t or earlier; target uses Close[t+horizon].",
+      "Imputer, scaler and estimators are fitted separately inside each training fold only.",
+      "An embargo of horizon candles is applied before each test fold to reduce overlapping-label leakage.",
+      "No transaction costs, slippage or trade-entry rules are included; these are directional classification metrics, not strategy returns.",
+      "Per-fold diagnostics include train/test class balance, model prediction balance and one-class prediction warnings.",
+      "Compare pooled out-of-fold metrics and fold consistency; do not select a model from accuracy alone."
+    ],
+    "market": "SENSEX",
+    "symbol": "^BSESN",
+    "provider": "Yahoo Finance via yfinance",
+    "interval": "15m",
+    "horizon_candles": 4,
+    "horizon_minutes": 60,
+    "raw_candles": 1499,
+    "usable_rows": 1446,
+    "data_start": "2026-09-15 09:15:00+05:30",
+    "data_end": "2026-12-11 15:15:00+05:30"
+  }
+}

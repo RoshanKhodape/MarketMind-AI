@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard · MarketMind AI{% endblock %}
+{% block content %}
+<div class="page-head">
+  <div><div class="eyebrow">15-MINUTE AI RESEARCH WORKSPACE</div><h1>MarketMind AI</h1>
+  <p class="muted">Welcome back, {{ current_user.name }}. Select an index to run a calibrated analysis.</p></div>
+  <span class="status-pill"><i></i> System online</span>
+</div>
+
+<div class="market-grid">
+{% for name,symbol in symbols.items() %}
+  <button class="market-card" data-market="{{ name }}" onclick="analyze('{{ name }}')">
+    <span class="muted">{{ name }}</span><strong id="price-{{ loop.index }}">—</strong>
+    <span class="market-action">Run 15m analysis ↗</span>
+  </button>
+{% endfor %}
+</div>
+
+<section class="panel analysis-panel">
+  <div class="section-head">
+    <div><div class="eyebrow">CALIBRATED ML SIGNAL</div><h2 id="analysis-title">Choose a market</h2></div>
+    <span id="signal" class="signal neutral">WAITING</span>
+  </div>
+  <div id="error" class="flash error hidden"></div>
+  <p class="muted" id="model-meta">15m timeframe · 4-candle direction horizon · BUY ≥ 60% · SELL ≤ 40%</p>
+
+  <div class="metric-grid">
+    <div class="metric"><small>Last completed close</small><b id="metric-price">—</b></div>
+    <div class="metric"><small>Probability UP</small><b id="metric-up">—</b></div>
+    <div class="metric"><small>Probability DOWN</small><b id="metric-down">—</b></div>
+    <div class="metric"><small>RSI (14)</small><b id="metric-rsi">—</b></div>
+    <div class="metric"><small>EMA 20</small><b id="metric-ema20">—</b></div>
+    <div class="metric"><small>EMA 50</small><b id="metric-ema50">—</b></div>
+    <div class="metric"><small>MACD histogram</small><b id="metric-macd">—</b></div>
+    <div class="metric"><small>ATR (14)</small><b id="metric-atr">—</b></div>
+    <div class="metric"><small>Support (50 candles)</small><b id="metric-support">—</b></div>
+    <div class="metric"><small>Resistance (50 candles)</small><b id="metric-resistance">—</b></div>
+  </div>
+
+  <div class="probability-wrap">
+    <div class="probability-label"><span>UP probability</span><b id="up-label">—</b></div>
+    <div class="probability-track"><div id="up-bar" class="probability-fill up-fill" style="width:0%"></div></div>
+    <div class="probability-label"><span>DOWN probability</span><b id="down-label">—</b></div>
+    <div class="probability-track"><div id="down-bar" class="probability-fill down-fill" style="width:0%"></div></div>
+  </div>
+
+  <div class="risk-grid">
+    <div class="metric"><small>Stop Loss</small><b id="metric-sl">—</b></div>
+    <div class="metric"><small>Target (2R)</small><b id="metric-target">—</b></div>
+    <div class="metric"><small>Risk budget (illustrative)</small><b id="metric-risk">—</b></div>
+    <div class="metric"><small>Quantity estimate</small><b id="metric-qty">—</b></div>
+  </div>
+  <p class="muted" id="risk-note">Risk levels appear only when a BUY or SELL threshold is reached.</p>
+
+  <h3>15-minute candlestick chart · EMA 20/50 · Volume</h3>
+  <div id="priceChart" class="chart-wrap"></div>
+  <div class="indicator-grid">
+    <section><h3>RSI (14)</h3><div class="indicator-wrap"><canvas id="rsiChart"></canvas></div></section>
+    <section><h3>MACD Histogram</h3><div class="indicator-wrap"><canvas id="macdChart"></canvas></div></section>
+  </div>
+  <p class="disclaimer">Research only, not a trade recommendation. Probabilities are model estimates, not guaranteed odds. Signal hit rate is not profitability. Index quantity is a synthetic research estimate, not an executable derivatives lot size. Yahoo Finance data may be delayed or incomplete.</p>
+</section>
+
+<section class="panel">
+  <div class="section-head"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent analyses</h2></div></div>
+  <div class="table-wrap"><table><thead><tr><th>Index</th><th>Signal</th><th>Price</th><th>RSI</th><th>Source</th><th>Time (UTC)</th></tr></thead>
+  <tbody>
+  {% for p in recent %}
+    <tr><td>{{ p.symbol }}</td><td><span class="tag {{ p.label|lower|replace(' ', '-') }}">{{ p.label }}</span></td>
+    <td>{{ '%.2f'|format(p.price or 0) }}</td><td>{{ '%.1f'|format(p.rsi or 0) }}</td><td>{{ p.source or '—' }}</td>
+    <td>{{ p.created_at.strftime('%d %b %Y %H:%M') }}</td></tr>
+  {% else %}<tr><td colspan="6" class="muted">No analyses yet. Select an index above to begin.</td></tr>{% endfor %}
+  </tbody></table></div>
+</section>
+<input type="hidden" id="csrf-token" value="{{ csrf_token() }}">
+{% endblock %}
+{% block scripts %}
+<script>
+let priceChart, chartResizeObserver, candleSeries, volumeSeries, ema20Series, ema50Series, rsiChart, macdChart;
+const fmt = (v, digits=2) => (v === null || v === undefined || Number.isNaN(Number(v))) ? '—' : Number(v).toLocaleString('en-IN',{minimumFractionDigits:digits,maximumFractionDigits:digits});
+function setText(id, value) { document.getElementById(id).textContent = value; }
+function resetRisk() {
+  ['metric-sl','metric-target','metric-risk','metric-qty','metric-support','metric-resistance'].forEach(id=>setText(id,'—'));
+}
+function createPriceChart() {
+  const el = document.getElementById('priceChart');
+  if (chartResizeObserver) chartResizeObserver.disconnect();
+  if (priceChart) priceChart.remove();
+  priceChart = LightweightCharts.createChart(el, {
+    width: el.clientWidth, height: 360,
+    layout: { background: { color: '#0c1422' }, textColor: '#a5acc0' },
+    grid: { vertLines: { color: '#202638' }, horzLines: { color: '#202638' } },
+    rightPriceScale: { borderColor: '#253047' },
+    timeScale: { borderColor: '#253047', timeVisible: true, secondsVisible: false },
+    crosshair: { mode: LightweightCharts.CrosshairMode.Normal }
+  });
+  candleSeries = priceChart.addCandlestickSeries({
+    upColor: '#42d6a0', downColor: '#ff7187',
+    borderUpColor: '#42d6a0', borderDownColor: '#ff7187',
+    wickUpColor: '#42d6a0', wickDownColor: '#ff7187'
+  });
+  ema20Series = priceChart.addLineSeries({ color: '#f3c66b', lineWidth: 2, title: 'EMA 20' });
+  ema50Series = priceChart.addLineSeries({ color: '#8b7cff', lineWidth: 2, title: 'EMA 50' });
+  volumeSeries = priceChart.addHistogramSeries({
+    color: '#6f7d9c', priceFormat: { type: 'volume' }, priceScaleId: '',
+    scaleMargins: { top: 0.82, bottom: 0 }
+  });
+  priceChart.priceScale('').applyOptions({ scaleMargins: { top: 0.82, bottom: 0 } });
+  chartResizeObserver = new ResizeObserver(() => priceChart && priceChart.applyOptions({ width: el.clientWidth }));
+  chartResizeObserver.observe(el);
+}
+function createIndicatorChart(canvasId, labels, values, label, color, min, max) {
+  return new Chart(document.getElementById(canvasId), {
+    type: 'line',
+    data: { labels, datasets: [{ label, data: values, borderColor: color, backgroundColor: color,
+      pointRadius: 0, borderWidth: 1.6, tension: 0.15 }] },
+    options: { responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: { legend: { labels: { color: '#a5acc0' } } },
+      scales: { x: { ticks: { color: '#788198', maxTicksLimit: 7 }, grid: { color: '#202638' } },
+        y: { min, max, ticks: { color: '#788198' }, grid: { color: '#202638' } } } }
+  });
+}
+async function analyze(name) {
+  const error = document.getElementById('error'); error.classList.add('hidden');
+  setText('analysis-title', name + ' · 15m analysis');
+  const sig = document.getElementById('signal'); sig.textContent='LOADING'; sig.className='signal neutral';
+  resetRisk();
+  try {
+    const response = await fetch('/api/analyze/' + encodeURIComponent(name), {
+      method:'POST', headers:{'X-CSRFToken':document.getElementById('csrf-token').value,'Accept':'application/json'}
+    });
+    const d = await response.json();
+    if (!response.ok) throw new Error(d.error || 'Could not load market data');
+    setText('metric-price',fmt(d.price)); setText('metric-up',fmt(d.probability_up)+'%'); setText('metric-down',fmt(d.probability_down)+'%');
+    setText('metric-rsi',fmt(d.rsi)); setText('metric-ema20',fmt(d.ema20)); setText('metric-ema50',fmt(d.ema50));
+    setText('metric-macd',fmt(d.macd_histogram,4)); setText('metric-atr',fmt(d.atr));
+    setText('up-label',fmt(d.probability_up)+'%'); setText('down-label',fmt(d.probability_down)+'%');
+    document.getElementById('up-bar').style.width=d.probability_up+'%';
+    document.getElementById('down-bar').style.width=d.probability_down+'%';
+    sig.textContent=d.signal; sig.className='signal '+(d.signal==='BUY'?'buy':d.signal==='SELL'?'sell':'neutral');
+    setText('model-meta',`${d.timeframe} · next ${d.prediction_horizon_candles} candles · ${d.model} · ${d.calibration} · candle ${d.last_candle_time}`);
+    if (d.risk && d.risk.stop_loss !== null) {
+      setText('metric-sl',fmt(d.risk.stop_loss)); setText('metric-target',fmt(d.risk.target));
+      setText('metric-risk','₹'+fmt(d.risk.risk_budget)); setText('metric-qty',fmt(d.risk.quantity_estimate,4));
+      setText('risk-note',d.risk.quantity_note || 'Illustrative research estimate; verify contract lot size, margin, brokerage and slippage independently.');
+    } else setText('risk-note','NO TRADE: no stop loss, target or quantity estimate generated.');
+    setText('metric-support',fmt(d.support)); setText('metric-resistance',fmt(d.resistance));
+    if (rsiChart) rsiChart.destroy();
+    if (macdChart) macdChart.destroy();
+    createPriceChart();
+    candleSeries.setData(d.chart.map(x=>({time:x.time,open:x.open,high:x.high,low:x.low,close:x.close})));
+    ema20Series.setData(d.chart.map(x=>({time:x.time,value:x.ema20})));
+    ema50Series.setData(d.chart.map(x=>({time:x.time,value:x.ema50})));
+    volumeSeries.setData(d.chart.map(x=>({time:x.time,value:x.volume,color:x.close>=x.open?'rgba(66,214,160,.45)':'rgba(255,113,135,.45)'})));
+    priceChart.timeScale().fitContent();
+    const labels = d.chart.map(x=>new Date(x.time*1000).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}));
+    rsiChart = createIndicatorChart('rsiChart',labels,d.chart.map(x=>x.rsi),'RSI','#f3c66b',0,100);
+    macdChart = createIndicatorChart('macdChart',labels,d.chart.map(x=>x.macd),'MACD Histogram','#8b7cff');
+    const marketCard = [...document.querySelectorAll('.market-card')]
+      .find((el) => el.dataset.market === name);
+    if (marketCard) {
+      const price = marketCard.querySelector('strong');
+      if (price) price.textContent = fmt(d.price);
+    }
+  } catch (e) {
+    error.textContent=e.message; error.classList.remove('hidden'); sig.textContent='ERROR'; sig.className='signal neutral';
+  }
+}
+</script>
+{% endblock %}
